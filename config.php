@@ -4,10 +4,10 @@ return [
     // Databasserver
     'host' => 'localhost',
     // Databasens namn
-    'dbname' => 'bucketlist',
+    'dbname' => 'DT209G_Moment2',
     'username' => 'root',
     // MAMP standardlösenord
     'password' => 'root',
     // MAMP MySQL port
-    'port' => 8889,
+    'port' => 8888,
 ];
