@@ -42,6 +42,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+
+    // Kollar om ett item ska raderas
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
+        $bucketList->delete((int)$_POST['delete_id']);
+        header('Location: bucketlist.php');
+        exit;
+    }
+
+    // Hämtar alla items från databasen
+    $items = $bucketList->getAll();
 ?>
 <!DOCTYPE html>
 <html lang="sv">
@@ -50,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Min Bucketlist</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bucketlist.css">
 </head>
 <body>
     <header>
@@ -62,6 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </ul>
         </nav>
     </header>
+    <main>
+        <h2>Lägg till saker att göra i bucketlist</h2>
+        <?php if (!empty($errors)): ?>
+            <ul class="errors">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlentities($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
         <form method="post" action="bucketlist.php">
             <label for="name">Namn:</label>
             <input type="text" id="name" name="name">
@@ -78,7 +98,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <button type="submit">Lägg till</button>
         </form>
+        
+        <h3>Min bucketlist</h3>
+        <?php if (empty($items)): ?>
+            <p>Inga saker i din bucketlist än.</p>
+        <?php else: ?>
+            <ul>
+                <?php foreach ($items as $item): ?>
+                    <li>
+                        <p><?= htmlentities($item['name']) ?></p>
+                        <p><?= htmlentities($item['description']) ?></p>
+                        <p>Prioritet: <?= $item['priority'] ?></p>
+                        <p>Skapad: <?= $item['created_at'] ?></p>
 
+                        <form method="post">
+                            <input type="hidden" name="delete_id" value="<?= $item['id'] ?>">
+                            <button type="submit">Radera</button>
+                        </form>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>    
+    </main>
     <footer>
         <p>DT209G Moment 2</p>
     </footer>
