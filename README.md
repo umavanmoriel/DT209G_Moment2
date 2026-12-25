@@ -62,3 +62,8 @@ Tabellen `bucketlist` innehåller:
 | `description` | TEXT                             | Beskrivning              |
 | `priority`    | INT                              | Prioritet (1–3)          |
 | `created_at`  | TIMESTAMP                        | Datum när saken skapades |
+
+7. ER-diagram och UML diagram
+
+- [ER-diagram](diagram/ER-diagram.svg)
+- [UML-klassdiagram](diagram/UML-diagram.svg)
