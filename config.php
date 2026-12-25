@@ -2,7 +2,7 @@
 // Inställningar för databasen
 return [
     // Databasserver
-    'host' => 'localhost',
+    'host' => 'studentmysql.miun.se',
     // Databasens namn
     'dbname' => 'umva2400',
     'username' => 'umva2400',

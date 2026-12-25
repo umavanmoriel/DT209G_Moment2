@@ -67,3 +67,7 @@ Tabellen `bucketlist` innehåller:
 
 - [ER-diagram](diagram/ER-diagram.png)
 - [UML-klassdiagram](diagram/UML-diagram.png)
+
+8. Publicerad webbplats
+
+- [Länk](https://studenter.miun.se/~umva2400/DT209G_Moment2/index.php)

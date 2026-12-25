@@ -1,4 +1,6 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 // Laddar config, Database och BucketList
 $config = require 'config.php';
 require 'classes/Database.php';
