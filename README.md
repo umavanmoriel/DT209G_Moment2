@@ -65,5 +65,5 @@ Tabellen `bucketlist` innehåller:
 
 7. ER-diagram och UML diagram
 
-- [ER-diagram](diagram/ER-diagram.svg)
-- [UML-klassdiagram](diagram/UML-diagram.svg)
+- [ER-diagram](diagram/ER-diagram.png)
+- [UML-klassdiagram](diagram/UML-diagram.png)
