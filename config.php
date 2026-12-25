@@ -4,10 +4,10 @@ return [
     // Databasserver
     'host' => 'localhost',
     // Databasens namn
-    'dbname' => 'DT209G_Moment2',
-    'username' => 'root',
+    'dbname' => 'umva2400',
+    'username' => 'umva2400',
     // MAMP standardlösenord
-    'password' => 'root',
+    'password' => 'EXHgVNXkah',
     // MAMP MySQL port
-    'port' => 8888,
+    'port' => 3306,
 ];
